@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Grand Literary Archive</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div id="app">
+    <!-- ── Sidebar: The Bookshelf ── -->
+    <aside id="sidebar">
+      <div class="sidebar-scroll">
+        <div class="sidebar-brand">
+          <div class="brand-icon">📖</div>
+          <h1>The Grand<br/>Literary Archive</h1>
+          <p class="brand-tagline">Where stories come alive</p>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Connecting...</span>
+          </div>
+          <div class="model-selector">
+            <label>Model</label>
+            <select id="modelSelect"></select>
+          </div>
+        </div>
+
+        <!-- Genres: The Bookshelves -->
+        <div class="shelves" id="shelves">
+          <div class="shelves-title">Browse by Genre</div>
+          <div id="genreList"></div>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="quick-prompts">
+          <div class="shelves-title">Try Asking</div>
+          <button class="prompt-chip" data-prompt="Tell me about Prospero from The Tempest">👤 Prospero</button>
+          <button class="prompt-chip" data-prompt="Talk like Sherlock Holmes and describe your latest case">🎭 Be Sherlock</button>
+          <button class="prompt-chip" data-prompt="Explain the tragedy of Romeo and Juliet in full detail">💔 Romeo & Juliet</button>
+          <button class="prompt-chip" data-prompt="Describe the world of The Great Gatsby and its themes">✨ The Great Gatsby</button>
+          <button class="prompt-chip" data-prompt="Analyze the character of Hamlet and his madness">👑 Hamlet</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <span id="modelName">llama3</span>
+          <span class="footer-sep">·</span>
+          <span>v1.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main: Reading Room ── -->
+    <main id="main">
+      <!-- Header -->
+      <header id="chat-header">
+        <div class="header-left">
+          <h2><span class="header-icon">💬</span> Reading Room</h2>
+        </div>
+        <div class="header-actions">
+          <button id="clearBtn" title="Clear conversation">🗑️</button>
+        </div>
+      </header>
+
+      <!-- Genre Carousel -->
+      <div id="genreCarousel"></div>
+
+      <!-- Messages -->
+      <div id="messages"></div>
+
+      <!-- Input -->
+      <div id="input-area">
+        <div class="input-wrapper">
+          <textarea id="messageInput" rows="1" placeholder="Ask about a character, a story, a theme..." enterkeyhint="send"></textarea>
+          <button id="sendBtn" disabled>
+            <span class="send-icon">➤</span>
+          </button>
+        </div>
+        <p class="input-hint">Enter to send · Shift+Enter for new line</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── Book Detail Modal ── -->
+  <div id="bookModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-body">
+        <div class="modal-cover"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalAuthor"></p>
+        <p id="modalGenre"></p>
+        <div class="modal-actions">
+          <button id="modalChat" class="modal-btn primary">💬 Discuss This Book</button>
+          <button id="modalCharacters" class="modal-btn">👤 Explore Characters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Welcome overlay (shown once) ── -->
+  <div id="welcomeOverlay" class="welcome-overlay hidden">
+    <div class="welcome-card">
+      <div class="welcome-emblems">📖 ✨ 🎭</div>
+      <h1>The Grand Literary Archive</h1>
+      <p>Step into a world where every book breathes, every character speaks, and every story waits to be rediscovered.</p>
+      <p class="welcome-sub">Ask me about any character, any plot, any theme from the shelves of this library.</p>
+      <button id="welcomeEnter" class="welcome-btn">Enter the Library →</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
